@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Night Clock</title>
+    <style>
+        /* Estilo Dark Retro */
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        .clock-container {
+            text-align: center;
+            color: #ff0055; /* Cor Neon Principal */
+            text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055;
+            border: 4px solid #ff0055;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 15px #ff0055, 0 0 15px #ff0055;
+            background: rgba(20, 0, 5, 0.8);
+        }
+
+        /* Responsividade para Celular */
+        #time {
+            font-size: 18vw; /* Tamanho ajustável conforme a tela */
+            font-weight: bold;
+            margin: 0;
+        }
+
+        #date {
+            font-size: 5vw;
+            color: #00f2ff; /* Azul neon para contraste */
+            text-shadow: 0 0 10px #00f2ff;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Efeito de scanline (linhas de TV antiga) */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <div class="clock-container">
+        <div id="time">00:00:00</div>
+        <div id="date">01 JANEIRO 2026</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Formata a Hora
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // Formata a Data
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('pt-BR', options).toUpperCase();
+        }
+
+        // Atualiza a cada segundo
+        setInterval(updateClock, 1000);
+        updateClock(); // Chamada inicial
+    </script>
+</body>
+</html>
